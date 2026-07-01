@@ -1,0 +1,1123 @@
+{
+  "name": "Old Internet Portal",
+  "slug": "old-internet-portal",
+  "version": 1,
+  "description": "A surreal 3D old-web desktop. Floating Windows 98 / classic Mac OS panels in CSS-3D, a pixel cursor trail, dotted retro wallpaper. Drag windows around by their title bars. Nostalgic browser chaos rendered as a premium composed tribute.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "css-3d",
+    "retro",
+    "nostalgia",
+    "windows-98",
+    "classic-mac",
+    "portal",
+    "desktop",
+    "portfolio",
+    "indie",
+    "studio"
+  ],
+  "category": "Surreal",
+  "featured": true,
+  "poster": "/images/heroes/old-internet-portal.png",
+  "install": {
+    "package": "@crazygl/hero-old-internet-portal"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": false,
+    "usesThree": false,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": true,
+    "supportsTransparency": true,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Welcome to the World Wide Web.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "A studio that ships strange, beautiful software. Drag the windows. Click inside one to enter.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Est. 1998</h2><p>Independent design and engineering studio working on quiet, well-built things.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Now showing</h2><p>Six in-flight projects. Three open commissions. One private experiment.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Welcome to the World Wide Web.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Chrome",
+        "fields": [
+          {
+            "id": "windowStyle",
+            "label": "Window style",
+            "type": "select",
+            "default": "win95",
+            "options": [
+              {
+                "label": "Windows 95",
+                "value": "win95"
+              },
+              {
+                "label": "Windows XP",
+                "value": "winxp"
+              },
+              {
+                "label": "Mac OS Classic",
+                "value": "macos-classic"
+              }
+            ],
+            "description": "Visual style of the window chrome. Affects title bar, bezel, and corner buttons across all windows."
+          }
+        ]
+      },
+      {
+        "label": "Window 1",
+        "fields": [
+          {
+            "id": "window1Mode",
+            "label": "Mode",
+            "type": "select",
+            "default": "image",
+            "options": [
+              {
+                "label": "Image",
+                "value": "image"
+              },
+              {
+                "label": "Text",
+                "value": "text"
+              },
+              {
+                "label": "Decoration",
+                "value": "decoration"
+              },
+              {
+                "label": "Hidden",
+                "value": "hidden"
+              }
+            ],
+            "description": "Decoration shows colorful pixel icons; Hidden removes the window from the scene."
+          },
+          {
+            "id": "window1Label",
+            "label": "Title bar label",
+            "type": "text",
+            "default": "readme.txt"
+          },
+          {
+            "id": "window1Image",
+            "label": "Image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/screenshot-dashboard-light.avif",
+            "showWhen": {
+              "window1Mode": "image"
+            },
+            "description": "Any PNG / JPG / WebP / AVIF. Letterboxed inside the window panel."
+          },
+          {
+            "id": "window1Text",
+            "label": "Text content",
+            "type": "textarea",
+            "default": "Hello, traveller.\n\nThis is the studio. Pull up a chair, click around, and pretend it is 1998.\n\nWe build things with care.",
+            "showWhen": {
+              "window1Mode": "text"
+            }
+          },
+          {
+            "id": "onWindow1Click",
+            "label": "On click",
+            "type": "text",
+            "default": "#test",
+            "description": "URL to navigate to on click. Code consumers can also pass a function \u2014 same prop name."
+          },
+          {
+            "id": "window1Color",
+            "label": "Title bar color",
+            "type": "color",
+            "default": "#0a3a8c"
+          },
+          {
+            "id": "window1X",
+            "label": "X position",
+            "type": "slider",
+            "default": -32,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window1Y",
+            "label": "Y position",
+            "type": "slider",
+            "default": -22,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window1Z",
+            "label": "Z depth",
+            "type": "slider",
+            "default": -120,
+            "min": -600,
+            "max": 200,
+            "step": 5,
+            "unit": "px",
+            "description": "Negative pushes the window into the screen; positive pulls it toward the viewer."
+          },
+          {
+            "id": "window1RotX",
+            "label": "Rotate X",
+            "type": "slider",
+            "default": 6,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window1RotY",
+            "label": "Rotate Y",
+            "type": "slider",
+            "default": 8,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window1Width",
+            "label": "Width",
+            "type": "slider",
+            "default": 0.48,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005,
+            "description": "Width as a fraction of the hero's smaller dimension."
+          },
+          {
+            "id": "window1Height",
+            "label": "Height",
+            "type": "slider",
+            "default": 0.33,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005,
+            "description": "Height as a fraction of the hero's smaller dimension."
+          }
+        ]
+      },
+      {
+        "label": "Window 2",
+        "fields": [
+          {
+            "id": "window2Mode",
+            "label": "Mode",
+            "type": "select",
+            "default": "image",
+            "options": [
+              {
+                "label": "Image",
+                "value": "image"
+              },
+              {
+                "label": "Text",
+                "value": "text"
+              },
+              {
+                "label": "Decoration",
+                "value": "decoration"
+              },
+              {
+                "label": "Hidden",
+                "value": "hidden"
+              }
+            ]
+          },
+          {
+            "id": "window2Label",
+            "label": "Title bar label",
+            "type": "text",
+            "default": "portfolio.html"
+          },
+          {
+            "id": "window2Image",
+            "label": "Image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/nature3.avif",
+            "showWhen": {
+              "window2Mode": "image"
+            }
+          },
+          {
+            "id": "window2Text",
+            "label": "Text content",
+            "type": "textarea",
+            "default": "INDEX OF /\n\n  > about/\n  > work/\n  > contact/\n  > experiments/",
+            "showWhen": {
+              "window2Mode": "text"
+            }
+          },
+          {
+            "id": "onWindow2Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to on click. Code consumers can also pass a function \u2014 same prop name."
+          },
+          {
+            "id": "window2Color",
+            "label": "Title bar color",
+            "type": "color",
+            "default": "#a73a8c"
+          },
+          {
+            "id": "window2X",
+            "label": "X position",
+            "type": "slider",
+            "default": 30,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window2Y",
+            "label": "Y position",
+            "type": "slider",
+            "default": -28,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window2Z",
+            "label": "Z depth",
+            "type": "slider",
+            "default": -40,
+            "min": -600,
+            "max": 200,
+            "step": 5,
+            "unit": "px"
+          },
+          {
+            "id": "window2RotX",
+            "label": "Rotate X",
+            "type": "slider",
+            "default": -3,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window2RotY",
+            "label": "Rotate Y",
+            "type": "slider",
+            "default": -10,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window2Width",
+            "label": "Width",
+            "type": "slider",
+            "default": 0.42,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          },
+          {
+            "id": "window2Height",
+            "label": "Height",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          }
+        ]
+      },
+      {
+        "label": "Window 3",
+        "fields": [
+          {
+            "id": "window3Mode",
+            "label": "Mode",
+            "type": "select",
+            "default": "decoration",
+            "options": [
+              {
+                "label": "Image",
+                "value": "image"
+              },
+              {
+                "label": "Text",
+                "value": "text"
+              },
+              {
+                "label": "Decoration",
+                "value": "decoration"
+              },
+              {
+                "label": "Hidden",
+                "value": "hidden"
+              }
+            ]
+          },
+          {
+            "id": "window3Label",
+            "label": "Title bar label",
+            "type": "text",
+            "default": "icons.fld"
+          },
+          {
+            "id": "window3Image",
+            "label": "Image",
+            "type": "media",
+            "default": "",
+            "showWhen": {
+              "window3Mode": "image"
+            }
+          },
+          {
+            "id": "window3Text",
+            "label": "Text content",
+            "type": "textarea",
+            "default": "ABOUT THIS SITE\n\nBuilt with HTML 3.2,\ncare, and several mugs\nof very strong tea.",
+            "showWhen": {
+              "window3Mode": "text"
+            }
+          },
+          {
+            "id": "onWindow3Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to on click. Code consumers can also pass a function \u2014 same prop name."
+          },
+          {
+            "id": "window3Color",
+            "label": "Title bar color",
+            "type": "color",
+            "default": "#1e6f3e"
+          },
+          {
+            "id": "window3X",
+            "label": "X position",
+            "type": "slider",
+            "default": -34,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window3Y",
+            "label": "Y position",
+            "type": "slider",
+            "default": 26,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window3Z",
+            "label": "Z depth",
+            "type": "slider",
+            "default": 60,
+            "min": -600,
+            "max": 200,
+            "step": 5,
+            "unit": "px"
+          },
+          {
+            "id": "window3RotX",
+            "label": "Rotate X",
+            "type": "slider",
+            "default": -8,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window3RotY",
+            "label": "Rotate Y",
+            "type": "slider",
+            "default": 14,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window3Width",
+            "label": "Width",
+            "type": "slider",
+            "default": 0.33,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          },
+          {
+            "id": "window3Height",
+            "label": "Height",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          }
+        ]
+      },
+      {
+        "label": "Window 4",
+        "fields": [
+          {
+            "id": "window4Mode",
+            "label": "Mode",
+            "type": "select",
+            "default": "text",
+            "options": [
+              {
+                "label": "Image",
+                "value": "image"
+              },
+              {
+                "label": "Text",
+                "value": "text"
+              },
+              {
+                "label": "Decoration",
+                "value": "decoration"
+              },
+              {
+                "label": "Hidden",
+                "value": "hidden"
+              }
+            ]
+          },
+          {
+            "id": "window4Label",
+            "label": "Title bar label",
+            "type": "text",
+            "default": "notepad - manifesto"
+          },
+          {
+            "id": "window4Image",
+            "label": "Image",
+            "type": "media",
+            "default": "",
+            "showWhen": {
+              "window4Mode": "image"
+            }
+          },
+          {
+            "id": "window4Text",
+            "label": "Text content",
+            "type": "textarea",
+            "default": "we make small,\ncareful,\nstrange things\nfor the web.\n\n\u2014 the studio",
+            "showWhen": {
+              "window4Mode": "text"
+            }
+          },
+          {
+            "id": "onWindow4Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to on click. Code consumers can also pass a function \u2014 same prop name."
+          },
+          {
+            "id": "window4Color",
+            "label": "Title bar color",
+            "type": "color",
+            "default": "#b35a1c"
+          },
+          {
+            "id": "window4X",
+            "label": "X position",
+            "type": "slider",
+            "default": 32,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window4Y",
+            "label": "Y position",
+            "type": "slider",
+            "default": 24,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window4Z",
+            "label": "Z depth",
+            "type": "slider",
+            "default": 110,
+            "min": -600,
+            "max": 200,
+            "step": 5,
+            "unit": "px"
+          },
+          {
+            "id": "window4RotX",
+            "label": "Rotate X",
+            "type": "slider",
+            "default": 4,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window4RotY",
+            "label": "Rotate Y",
+            "type": "slider",
+            "default": -16,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window4Width",
+            "label": "Width",
+            "type": "slider",
+            "default": 0.36,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          },
+          {
+            "id": "window4Height",
+            "label": "Height",
+            "type": "slider",
+            "default": 0.27,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          }
+        ]
+      },
+      {
+        "label": "Window 5",
+        "fields": [
+          {
+            "id": "window5Mode",
+            "label": "Mode",
+            "type": "select",
+            "default": "hidden",
+            "options": [
+              {
+                "label": "Image",
+                "value": "image"
+              },
+              {
+                "label": "Text",
+                "value": "text"
+              },
+              {
+                "label": "Decoration",
+                "value": "decoration"
+              },
+              {
+                "label": "Hidden",
+                "value": "hidden"
+              }
+            ]
+          },
+          {
+            "id": "window5Label",
+            "label": "Title bar label",
+            "type": "text",
+            "default": "scratch.bmp"
+          },
+          {
+            "id": "window5Image",
+            "label": "Image",
+            "type": "media",
+            "default": "",
+            "showWhen": {
+              "window5Mode": "image"
+            }
+          },
+          {
+            "id": "window5Text",
+            "label": "Text content",
+            "type": "textarea",
+            "default": "...",
+            "showWhen": {
+              "window5Mode": "text"
+            }
+          },
+          {
+            "id": "onWindow5Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to on click. Code consumers can also pass a function \u2014 same prop name."
+          },
+          {
+            "id": "window5Color",
+            "label": "Title bar color",
+            "type": "color",
+            "default": "#454545"
+          },
+          {
+            "id": "window5X",
+            "label": "X position",
+            "type": "slider",
+            "default": -10,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window5Y",
+            "label": "Y position",
+            "type": "slider",
+            "default": -36,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window5Z",
+            "label": "Z depth",
+            "type": "slider",
+            "default": -200,
+            "min": -600,
+            "max": 200,
+            "step": 5,
+            "unit": "px"
+          },
+          {
+            "id": "window5RotX",
+            "label": "Rotate X",
+            "type": "slider",
+            "default": 2,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window5RotY",
+            "label": "Rotate Y",
+            "type": "slider",
+            "default": 4,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window5Width",
+            "label": "Width",
+            "type": "slider",
+            "default": 0.27,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          },
+          {
+            "id": "window5Height",
+            "label": "Height",
+            "type": "slider",
+            "default": 0.21,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          }
+        ]
+      },
+      {
+        "label": "Window 6",
+        "fields": [
+          {
+            "id": "window6Mode",
+            "label": "Mode",
+            "type": "select",
+            "default": "hidden",
+            "options": [
+              {
+                "label": "Image",
+                "value": "image"
+              },
+              {
+                "label": "Text",
+                "value": "text"
+              },
+              {
+                "label": "Decoration",
+                "value": "decoration"
+              },
+              {
+                "label": "Hidden",
+                "value": "hidden"
+              }
+            ]
+          },
+          {
+            "id": "window6Label",
+            "label": "Title bar label",
+            "type": "text",
+            "default": "guestbook"
+          },
+          {
+            "id": "window6Image",
+            "label": "Image",
+            "type": "media",
+            "default": "",
+            "showWhen": {
+              "window6Mode": "image"
+            }
+          },
+          {
+            "id": "window6Text",
+            "label": "Text content",
+            "type": "textarea",
+            "default": "leave a note...",
+            "showWhen": {
+              "window6Mode": "text"
+            }
+          },
+          {
+            "id": "onWindow6Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to on click. Code consumers can also pass a function \u2014 same prop name."
+          },
+          {
+            "id": "window6Color",
+            "label": "Title bar color",
+            "type": "color",
+            "default": "#0a8c8c"
+          },
+          {
+            "id": "window6X",
+            "label": "X position",
+            "type": "slider",
+            "default": 12,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window6Y",
+            "label": "Y position",
+            "type": "slider",
+            "default": 34,
+            "min": -50,
+            "max": 50,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "id": "window6Z",
+            "label": "Z depth",
+            "type": "slider",
+            "default": -250,
+            "min": -600,
+            "max": 200,
+            "step": 5,
+            "unit": "px"
+          },
+          {
+            "id": "window6RotX",
+            "label": "Rotate X",
+            "type": "slider",
+            "default": -6,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window6RotY",
+            "label": "Rotate Y",
+            "type": "slider",
+            "default": -8,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "window6Width",
+            "label": "Width",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          },
+          {
+            "id": "window6Height",
+            "label": "Height",
+            "type": "slider",
+            "default": 0.24,
+            "min": 0.1,
+            "max": 0.75,
+            "step": 0.005
+          }
+        ]
+      },
+      {
+        "label": "Cursor",
+        "fields": [
+          {
+            "id": "customCursor",
+            "label": "Custom cursor",
+            "type": "toggle",
+            "default": true,
+            "description": "When on, hides the system cursor and renders an OS-style pixel pointer (with optional trail). When off, the browser's default cursor is shown and no custom sprite or trail is drawn."
+          },
+          {
+            "id": "showCursorTrail",
+            "label": "Show cursor trail",
+            "type": "toggle",
+            "default": true,
+            "showWhen": {
+              "customCursor": true
+            },
+            "description": "When on, draws a fading trail behind the custom cursor sprite."
+          },
+          {
+            "id": "cursorTrailLength",
+            "label": "Trail length",
+            "type": "slider",
+            "default": 18,
+            "min": 1,
+            "max": 60,
+            "step": 1,
+            "showWhen": {
+              "customCursor": true,
+              "showCursorTrail": true
+            },
+            "description": "Number of historical cursor positions retained. Sweet spot 12-24."
+          },
+          {
+            "id": "cursorTrailFadeSpeed",
+            "label": "Trail fade speed",
+            "type": "slider",
+            "default": 3.0,
+            "min": 1.5,
+            "max": 4,
+            "step": 0.05,
+            "showWhen": {
+              "customCursor": true,
+              "showCursorTrail": true
+            },
+            "description": "How fast the trail fades. 3.0 reads as a snappy, modern fade; 1.5 is a leisurely smear; 4 snaps almost instantly."
+          },
+          {
+            "id": "cursorTrailColor",
+            "label": "Trail color",
+            "type": "color",
+            "default": "#1c1c1c",
+            "showWhen": {
+              "customCursor": true,
+              "showCursorTrail": true
+            },
+            "description": "Color of the cursor trail. Match the wallpaper text color for cohesion."
+          }
+        ]
+      },
+      {
+        "label": "Wallpaper",
+        "fields": [
+          {
+            "id": "wallpaperColor",
+            "label": "Wallpaper color",
+            "type": "color",
+            "default": "#e9dcc1",
+            "description": "Background color of the desktop. Sandy beige reads as warm CRT; #008080 reads as classic Windows teal."
+          },
+          {
+            "id": "dotColor",
+            "label": "Dot color",
+            "type": "color",
+            "default": "#9b8a6a",
+            "description": "Color of the dotted-grid wallpaper pattern. Subtle contrast against the wallpaper reads as premium; high contrast reads as noisy."
+          },
+          {
+            "id": "dotSize",
+            "label": "Dot size",
+            "type": "slider",
+            "default": 1.6,
+            "min": 0.5,
+            "max": 4,
+            "step": 0.1,
+            "unit": "px"
+          },
+          {
+            "id": "dotSpacing",
+            "label": "Dot spacing",
+            "type": "slider",
+            "default": 22,
+            "min": 8,
+            "max": 60,
+            "step": 1,
+            "unit": "px"
+          },
+          {
+            "id": "vignetteStrength",
+            "label": "Vignette",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "Darkening at the canvas edges. Adds CRT depth without competing with the windows."
+          },
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false
+          }
+        ]
+      },
+      {
+        "label": "Motion",
+        "fields": [
+          {
+            "id": "parallaxStrength",
+            "label": "Pointer parallax",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "How much pointer movement shifts the scene perspective. 0.5 reads as comfortable depth; 1.0 is dramatic."
+          },
+          {
+            "id": "perspectiveDistance",
+            "label": "Perspective distance",
+            "type": "slider",
+            "default": 1400,
+            "min": 600,
+            "max": 3000,
+            "step": 50,
+            "unit": "px",
+            "description": "CSS perspective. Smaller values exaggerate depth; larger values flatten the scene."
+          },
+          {
+            "id": "ambientFloat",
+            "label": "Ambient float",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "Strength of the slow ambient drift on each window. 0 freezes them in place."
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
